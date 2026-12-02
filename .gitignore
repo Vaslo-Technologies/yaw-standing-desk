@@ -1,0 +1,17 @@
+# ESP-IDF build artifacts
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+__pycache__/
+*.pyc
+
+# ESP32-C6 co-processor firmware build (HAT driver tools/build_c6.sh)
+build_c6/
+# Panel image staged by HAT driver tools/flash_panel.sh
+build_panel/
+# Serial monitor logs (tools/monitor.sh)
+logs/
+# Panel simulator: LVGL checkout and rendered screenshots (hat-panel-v1/sim/build.sh)
+hat-panel-v1/sim/third_party/
+hat-panel-v1/sim/screenshots/

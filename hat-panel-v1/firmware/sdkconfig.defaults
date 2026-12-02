@@ -1,0 +1,96 @@
+# Target — ESP32-S3 N16R8 module on the LCD HAT board
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash size
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# PSRAM — N16R8 has 8MB octal PSRAM
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+
+# CPU @ 240 MHz
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Console on UART0 (external USB-UART bridge, not native USB-Serial-JTAG)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# Custom partitions — two OTA slots, see partitions.csv
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# OTA rollback. This lives in the BOOTLOADER, so it has to be right in the
+# first USB flash: a new image boots as "pending verify" and the previous
+# one comes back unless the app confirms itself (panel_ota.c does that
+# once the driver answers HELLO).
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Crash dump into the `coredump` partition (ELF), so a crash in the field
+# can be read out after the next boot.
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+CONFIG_ESP_COREDUMP_CHECKSUM_CRC32=y
+
+# Bigger main task stack — LVGL likes room
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Compiler
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE=y
+
+# FreeRTOS — 1 kHz tick for smoother LVGL ticks
+CONFIG_FREERTOS_HZ=1000
+
+# ---- LVGL (managed via Kconfig — keeps lv_conf.h in sync with the
+# component build system; sim build has its own lv_conf.h)
+#
+# Color depth must be 16-bit RGB565 with byte swap, because the
+# ILI9488 i80 bus expects big-endian pixel data.
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_COLOR_16_SWAP=y
+
+# Route LVGL allocations through newlib's malloc/free instead of LVGL's
+# bundled TLSF pool. This is critical on this board because:
+#   1. With a fixed static pool, allocations fragment over time. Edit-
+#      mode reveals 8 X-badges that overhang their parent cards, which
+#      triggers a wave of draw-layer allocations - 64 KB or even 128 KB
+#      pools repeatedly spun the IDLE watchdog inside lv_tlsf_malloc.
+#   2. ESP-IDF's heap_caps_malloc honours CONFIG_SPIRAM_USE_MALLOC and
+#      CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384 - so allocations >= 16 KB
+#      automatically land in our 8 MB PSRAM while small widget/style
+#      allocations stay in fast DRAM. Best of both worlds.
+CONFIG_LV_USE_CLIB_MALLOC=y
+
+# Fonts referenced by theme_font(). Disable rarely-used sizes to shrink
+# the binary; keep parity with sim/lv_conf.h:LV_FONT_MONTSERRAT_*.
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_FONT_MONTSERRAT_48=y
+# Default font = sim/lv_conf.h LV_FONT_DEFAULT, so widgets without an
+# explicit font measure the same on the board as in the simulator.
+CONFIG_LV_FONT_DEFAULT_MONTSERRAT_16=y
+
+# QR code widget — Wi-Fi pairing step of the setup guide.
+CONFIG_LV_USE_QRCODE=y
+
+# Trap a task stack overflow at the first write past the end (debug
+# watchpoint), instead of the canary check that a large stack frame can
+# skip over while it corrupts the heap below the stack.
+CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y
+
+# Perf monitor overlay (FPS + render time) - off. Set to y to bring the
+# overlay back for UI performance work.
+CONFIG_LV_USE_PERF_MONITOR=n
+CONFIG_LV_USE_SYSMON=y
+
+# LVGL logging
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_WARN=y

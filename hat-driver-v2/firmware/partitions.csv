@@ -1,0 +1,41 @@
+# ESP32-P4 + Waveshare 32 MB module — OTA layout with rollback.
+#
+# This table can NOT be changed over the air: it is written only by a USB
+# flash. `nvs` keeps the offset and size of the pre-OTA layout on purpose,
+# so the desk calibration (motor_cal) and presets (yaw_cfg) stored on
+# boards flashed with the old table survive the switch.
+#
+# nvs_ext  — spare NVS, unused for now (still holds bytes of the old
+#            factory app after the first flash with this table; erase it
+#            before the first use).
+# coredump — ELF core dump (CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH).
+# storage  — raw staging area, no filesystem mounted:
+#              offset 0x000000..0x5FFFFF  panel firmware image (hat_net
+#                                         panel OTA, max 6 MB). Two users:
+#                - HTTP panel OTA: the image at offset 0.
+#                - panel flash via the driver (tools/flash_panel.sh):
+#                  0x000000 header sector (4 KB): "HATPNFW1", u32 size,
+#                           sha256[32], u32 state (0xFFFFFFFF pending,
+#                           0x0000FFFF armed by a boot, 0 relay started)
+#                  0x001000 the hat_panel image (max 0x5FF000)
+#                  Layout + rules: hat_net/net_panel_ota.cpp.
+#              offset 0x600000..0x7BFFFF  Wi-Fi co-processor (C6) image,
+#                                         see tools/flash_c6.sh and
+#                                         hat_net/net_coproc.cpp
+#
+# EVERYTHING MUST END AT OR BELOW 16 MB (0x1000000). The module has 32 MB,
+# but ESP-IDF drives this flash chip ("generic") with 24-bit addresses
+# only: boot log "access beyond 16 MB is not supported for this flash
+# model". An access above 16 MB is NOT refused - the address silently
+# wraps, so writing 0x1040000 would erase and overwrite 0x040000, the
+# running app. The upper 16 MB stay unused until IDF supports the chip.
+# hat_net checks this at run time before writing to `storage`.
+#
+# Name,    Type, SubType,  Offset,    Size
+nvs,       data, nvs,      0x9000,    0x6000
+otadata,   data, ota,      0xf000,    0x2000
+nvs_ext,   data, nvs,      0x11000,   0xf000
+coredump,  data, coredump, 0x20000,   0x20000
+ota_0,     app,  ota_0,    0x40000,   0x400000
+ota_1,     app,  ota_1,    0x440000,  0x400000
+storage,   data, spiffs,   0x840000,  0x7c0000

@@ -1,0 +1,75 @@
+CONFIG_IDF_TARGET="esp32p4"
+
+# Waveshare ESP32-P4 module — 32 MB flash variant
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="32MB"
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Native USB-Serial-JTAG console (P4 USB-C → host)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# C++ exceptions off (default for ESP-IDF) — we use esp_err_t API
+CONFIG_COMPILER_CXX_EXCEPTIONS=n
+
+# The control loop runs in its own 16 KB "ctrl" task created by app_main
+# (main.cpp explains why: start-up RAM, field crash 2026-11-19). The main
+# task only spawns it, so it keeps a small stack. History: the loop frame
+# overflowed the 3.5 KB default when it lived in app_main (field crash
+# 2026-07-07, stack protection fault during IPROPI ADC calibration init).
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+
+# More start-up RAM headroom: non-ISR FreeRTOS and ring-buffer functions
+# run from flash instead of IRAM (the ISR variants stay in IRAM). Neither
+# is called with the cache disabled.
+CONFIG_FREERTOS_PLACE_FUNCTIONS_INTO_FLASH=y
+CONFIG_RINGBUF_PLACE_FUNCTIONS_INTO_FLASH=y
+
+# ESP-Hosted preallocates its packet pools (1.5 KB per queue slot, DMA RAM)
+# in a start-up constructor, from the same scarce pre-scheduler window. The
+# default 20+20 slots did not leave room for the system tasks (same field
+# crash 2026-11-19). 10+10 is the component's own value for OpenThread
+# builds and plenty for MQTT + OTA. The "startup_heap" boot log line shows
+# the remaining margin.
+CONFIG_ESP_HOSTED_SDIO_TX_Q_SIZE=10
+CONFIG_ESP_HOSTED_SDIO_RX_Q_SIZE=10
+
+# ---- OTA ----
+# Two 8 MB app slots (partitions.csv). A freshly OTA'd image boots in
+# PENDING_VERIFY and is confirmed by hat_net only after the control loop
+# ran healthy and (with Wi-Fi configured) the network came up; otherwise
+# it is rolled back.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# The firmware registry is LAN-only plain HTTP; the image is always
+# verified against the manifest's SHA-256 before the boot slot switches.
+CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
+
+# ---- Core dump to the `coredump` partition (ELF) ----
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+
+# ---- Wi-Fi through the on-module ESP32-C6 (ESP-Hosted over SDIO) ----
+# Settings proven on this module during Wi-Fi bring-up.
+CONFIG_ESP_WIFI_REMOTE_ENABLED=y
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_ENABLED=y
+
+# Keep the network stack off CPU0, where app_main runs the 10 ms motor
+# control loop (priority 1). hat_net pins its own tasks to CPU1 as well.
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU1=y
+CONFIG_MQTT_TASK_CORE_SELECTION_ENABLED=y
+CONFIG_MQTT_USE_CORE_1=y
+
+# Captive-portal probes from phones carry long headers (cookies, UA);
+# the 512 B default answers them with HTTP 431.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# mDNS ({id}.local, hat_net): the mdns task defaults to CPU0 at priority 1,
+# i.e. it would time-slice with the motor control loop. Keep it on CPU1.
+# Only the STA + AP netifs exist (no Ethernet).
+CONFIG_MDNS_TASK_AFFINITY_CPU1=y
+CONFIG_MDNS_MAX_INTERFACES=2
+CONFIG_MDNS_PREDEF_NETIF_ETH=n

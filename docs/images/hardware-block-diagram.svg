@@ -1,0 +1,134 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 810' width='1400' height='810'>
+<defs>
+<marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b4148'/></marker>
+<marker id='as' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#3b4148'/></marker>
+<marker id='o' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#d9822b'/></marker>
+<marker id='os' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#d9822b'/></marker>
+<marker id='r' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#c0392b'/></marker>
+<marker id='rs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#c0392b'/></marker>
+<marker id='b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#7d5a2b'/></marker>
+<marker id='bs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10,0 L0,5 L10,10 z' fill='#7d5a2b'/></marker>
+</defs>
+<rect width='1400' height='810' fill='#ffffff'/>
+<rect x='180' y='90' width='1050' height='610' rx='14' fill='#f7f8fa' stroke='#9aa3ad' stroke-width='2'/>
+<text x='196' y='116' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='700' fill='#1f2328'>HAT Driver V2.0</text>
+<rect x='490' y='160' width='410' height='350' rx='10' fill='none' stroke='#3d7be0' stroke-width='1.4' stroke-dasharray='6 4'/>
+<text x='895' y='502' text-anchor='end' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='600' fill='#3d7be0'>Waveshare module</text>
+<rect x='510' y='190' width='210' height='300' rx='8' fill='#e6f0ff' stroke='#3d7be0' stroke-width='1.6'/>
+<text x='615.0' y='324.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='17' font-weight='600' fill='#1f2328'>ESP32-P4</text>
+<text x='615.0' y='340.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>motion control loop</text>
+<text x='615.0' y='355.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>encoder counters (PCNT)</text>
+<text x='615.0' y='370.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>ADC · PWM · SPI · UART · I²C</text>
+<rect x='760' y='190' width='125' height='110' rx='8' fill='#e6f0ff' stroke='#3d7be0' stroke-width='1.6'/>
+<text x='822.5' y='243.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='600' fill='#1f2328'>ESP32-C6</text>
+<text x='822.5' y='259.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>Wi-Fi 6 · BLE</text>
+<path d='M722,245 L758,245' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='740' y='237' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='400' fill='#59636e'>SDIO</text>
+<rect x='520' y='90' width='70' height='30' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='555.0' y='109.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>USB-C</text>
+<path d='M555,122 L555,188' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='561' y='146' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='400' fill='#59636e'>flash · console</text>
+<rect x='630' y='104' width='120' height='34' rx='8' fill='#f2ecfb' stroke='#8158c9' stroke-width='1.6'/>
+<text x='690.0' y='125.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='600' fill='#1f2328'>WS2812 status LED</text>
+<path d='M690,188 L690,140' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<rect x='690' y='8' width='220' height='58' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='800.0' y='34.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>MQTT · Home Assistant</text>
+<text x='800.0' y='50.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>height, state, presets</text>
+<rect x='940' y='8' width='190' height='58' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='1035.0' y='34.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>OTA updates</text>
+<text x='1035.0' y='50.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>P4, C6 and panel firmware</text>
+<path d='M800,188 L800,68' fill='none' stroke='#3b4148' stroke-width='1.6' marker-end='url(#a)' marker-start='url(#as)' stroke-dasharray='6 5'/>
+<path d='M1035,66 L1035,104 L860,104 L860,188' fill='none' stroke='#3b4148' stroke-width='1.6' marker-end='url(#a)' stroke-dasharray='6 5'/>
+<text x='808' y='150' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>Wi-Fi</text>
+<rect x='10' y='115' width='125' height='46' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='72.5' y='143.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='600' fill='#1f2328'>24 V supply</text>
+<rect x='180' y='120' width='86' height='36' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='223.0' y='142.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>24 V IN</text>
+<path d='M135,138 L178,138' fill='none' stroke='#d9822b' stroke-width='2.2' marker-end='url(#o)'/>
+<rect x='300' y='180' width='150' height='50' rx='8' fill='#fff1e0' stroke='#d9822b' stroke-width='1.6'/>
+<text x='375.0' y='202.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>MP2338 buck</text>
+<text x='375.0' y='218.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>24 V → 5 V</text>
+<rect x='300' y='270' width='150' height='50' rx='8' fill='#fff1e0' stroke='#d9822b' stroke-width='1.6'/>
+<text x='375.0' y='292.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>AMS1117 LDO</text>
+<text x='375.0' y='308.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>5 V → 3.3 V</text>
+<path d='M266,138 L375,138 L375,178' fill='none' stroke='#d9822b' stroke-width='2.2' marker-end='url(#o)'/>
+<path d='M375,230 L375,268' fill='none' stroke='#c0392b' stroke-width='2.2' marker-end='url(#r)'/>
+<text x='381' y='254' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#c0392b'>5 V</text>
+<path d='M450,295 L488,295' fill='none' stroke='#7d5a2b' stroke-width='2.2' marker-end='url(#b)'/>
+<text x='452' y='287' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#7d5a2b'>3.3 V</text>
+<path d='M300,205 L223,205 L223,383' fill='none' stroke='#c0392b' stroke-width='2.2' marker-end='url(#r)'/>
+<text x='229' y='300' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#c0392b'>5 V</text>
+<rect x='10' y='395' width='125' height='60' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='72.5' y='422.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='600' fill='#1f2328'>HAT Panel</text>
+<text x='72.5' y='438.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>or buttons</text>
+<text x='72' y='478' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>HAT Bus · RJ45 cable</text>
+<rect x='180' y='385' width='86' height='80' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='223.0' y='422.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>CTRL</text>
+<text x='223.0' y='438.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>RJ45</text>
+<path d='M137,425 L178,425' fill='none' stroke='#3b4148' stroke-width='2.2' marker-end='url(#a)' marker-start='url(#as)'/>
+<path d='M268,400 L508,400' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='290' y='395' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>UART</text>
+<path d='M268,425 L508,425' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='290' y='420' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>I²C</text>
+<path d='M268,450 L508,450' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='290' y='445' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>GPIO</text>
+<rect x='180' y='600' width='86' height='50' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='223.0' y='622.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>OUT1</text>
+<text x='223.0' y='638.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>OUT2</text>
+<rect x='300' y='604' width='38' height='18' rx='9' fill='#ffffff' stroke='#d9822b' stroke-width='1.4'/>
+<text x='319.0' y='617' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#d9822b'>24 V</text>
+<rect x='300' y='628' width='31' height='18' rx='9' fill='#ffffff' stroke='#c0392b' stroke-width='1.4'/>
+<text x='315.5' y='641' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#c0392b'>5 V</text>
+<path d='M298,613 L268,613' fill='none' stroke='#d9822b' stroke-width='1.6' marker-end='url(#o)'/>
+<path d='M298,637 L268,637' fill='none' stroke='#c0392b' stroke-width='1.6' marker-end='url(#r)'/>
+<rect x='1150' y='322' width='80' height='36' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='1190.0' y='344.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>QWIIC ×3</text>
+<path d='M722,340 L1148,340' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='740' y='333' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>I²C</text>
+<rect x='930' y='290' width='170' height='32' rx='8' fill='#f2ecfb' stroke='#8158c9' stroke-width='1.6'/>
+<text x='1015.0' y='310.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='600' fill='#1f2328'>LIS2DW12 accelerometer</text>
+<path d='M1015,340 L1015,324' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<rect x='1150' y='382' width='80' height='36' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='1190.0' y='404.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>NET/RDR</text>
+<path d='M722,400 L1148,400' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+<text x='740' y='393' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>UART · GPIO (radar)</text>
+<rect x='960' y='430' width='150' height='50' rx='8' fill='#e7f6ea' stroke='#3a9a52' stroke-width='1.6'/>
+<text x='1035.0' y='452.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>LED driver</text>
+<text x='1035.0' y='468.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>TC4427 + 2× MOSFET</text>
+<rect x='1012' y='512' width='38' height='18' rx='9' fill='#ffffff' stroke='#d9822b' stroke-width='1.4'/>
+<text x='1031.0' y='525' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#d9822b'>24 V</text>
+<path d='M1035,510 L1035,482' fill='none' stroke='#d9822b' stroke-width='1.6' marker-end='url(#o)'/>
+<path d='M722,455 L958,455' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='740' y='448' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>PWM ×2</text>
+<rect x='1150' y='437' width='80' height='36' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='1190.0' y='459.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>CCT LED</text>
+<path d='M1110,455 L1148,455' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<rect x='1260' y='430' width='130' height='50' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='1325.0' y='452.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>LED strip</text>
+<text x='1325.0' y='468.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>warm + cold white</text>
+<path d='M1230,455 L1258,455' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<rect x='572' y='548' width='170' height='50' rx='8' fill='#e7f6ea' stroke='#3a9a52' stroke-width='1.2'/>
+<rect x='568' y='552' width='170' height='50' rx='8' fill='#e7f6ea' stroke='#3a9a52' stroke-width='1.2'/>
+<rect x='564' y='556' width='170' height='50' rx='8' fill='#e7f6ea' stroke='#3a9a52' stroke-width='1.2'/>
+<rect x='560' y='560' width='170' height='50' rx='8' fill='#e7f6ea' stroke='#3a9a52' stroke-width='1.6'/>
+<text x='645.0' y='582.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>DRV8873S H-bridge ×4</text>
+<text x='645.0' y='598.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>one per leg</text>
+<rect x='480' y='576' width='38' height='18' rx='9' fill='#ffffff' stroke='#d9822b' stroke-width='1.4'/>
+<text x='499.0' y='589' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#d9822b'>24 V</text>
+<path d='M518,585 L558,585' fill='none' stroke='#d9822b' stroke-width='1.6' marker-end='url(#o)'/>
+<path d='M610,492 L610,542' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='602' y='528' text-anchor='end' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>SPI · PH/EN</text>
+<path d='M690,542 L690,492' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='698' y='528' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>IPROPI</text>
+<rect x='560' y='662' width='170' height='38' rx='3' fill='#eceff3' stroke='#59636e' stroke-width='1.6'/>
+<text x='645.0' y='678.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>LEG 1–4</text>
+<text x='645.0' y='694.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>6-pin Micro-Fit ×4</text>
+<path d='M645,610 L645,660' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='651' y='640' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>motor</text>
+<path d='M730,681 L760,681 L760,478 L722,478' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)'/>
+<text x='768' y='640' text-anchor='start' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='11' font-weight='600' fill='#59636e'>Hall A/B ×4</text>
+<rect x='560' y='735' width='170' height='56' rx='8' fill='#ffffff' stroke='#8a939c' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='645.0' y='760.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' font-weight='600' fill='#1f2328'>Legs ×4</text>
+<text x='645.0' y='776.0' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12' font-weight='400' fill='#59636e'>motor + Hall encoder</text>
+<path d='M645,702 L645,733' fill='none' stroke='#3b4148' stroke-width='1.8' marker-end='url(#a)' marker-start='url(#as)'/>
+</svg>

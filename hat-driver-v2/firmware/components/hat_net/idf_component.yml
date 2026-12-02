@@ -1,0 +1,14 @@
+## Wi-Fi through the on-module ESP32-C6. Versions pinned to a set proven
+## on this module during bring-up: the C6
+## runs the slave firmware that matches this host library, so a newer host
+## version is not assumed compatible.
+dependencies:
+  idf: ">=5.3"
+  espressif/esp_hosted: "==2.12.7"
+  espressif/esp_wifi_remote: "==1.5.1"
+  espressif/wifi_remote_over_eppp: "==0.3.2"
+  espressif/eppp_link: "==1.1.5"
+  espressif/esp_serial_slave_link: "==1.1.2"
+  ## mDNS responder ({id}.local). 1.14.x
+  ## handles esp_wifi_remote's default STA/AP netifs (CONFIG_ESP_WIFI_REMOTE_ENABLED).
+  espressif/mdns: "~1.14.1"

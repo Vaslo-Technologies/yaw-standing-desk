@@ -1,0 +1,20 @@
+# HAT Panel V1.0 — ESP32-S3 N16R8, 16 MB flash.
+#
+# This table is frozen by the first USB flash: it cannot be changed by an
+# over-the-air update. Keep spare room rather than rearranging later.
+#
+#   nvs       unchanged offset/size, so an existing touch calibration survives
+#   otadata   which of ota_0 / ota_1 boots (+ rollback state)
+#   nvs_ext   spare key-value space, not used yet
+#   coredump  crash dump (ELF), fetched after the next boot
+#   ota_0/1   two app slots; updates arrive from the driver over HAT Bus
+#   storage   spare (SPIFFS type), not used yet
+#
+# Name,    Type, SubType,  Offset,   Size
+nvs,       data, nvs,      0x9000,   0x6000
+otadata,   data, ota,      0xf000,   0x2000
+nvs_ext,   data, nvs,      0x11000,  0xf000
+coredump,  data, coredump, 0x20000,  0x20000
+ota_0,     app,  ota_0,    0x40000,  0x400000
+ota_1,     app,  ota_1,    0x440000, 0x400000
+storage,   data, spiffs,   0x840000, 0x7c0000
